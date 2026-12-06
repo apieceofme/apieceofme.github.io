@@ -1,1129 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Ritul's Digital Museum</title>
-
-    <meta name="description"
-          content="A little digital museum of thoughts, work, art, observations, ideas and everything in between.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
-          rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ritul Sharma — choose your own path</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap');
+:root{--paper:#f3efe3;--ink:#171717;--red:#b32a21;--blue:#2454a6;--line:#aaa38f}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Libre Baskerville',serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+a{color:inherit}.mono{font-family:'DM Mono',monospace}.wrap{max-width:1120px;margin:auto;padding:0 28px}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:12px}
+header a{text-decoration:none}.stamp{border:1px solid var(--ink);padding:7px 10px;transform:rotate(-2deg)}
+.hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center;padding:70px 0}
+.kicker{font:12px 'DM Mono';text-transform:uppercase;letter-spacing:.15em}
+h1{font-size:clamp(64px,10vw,142px);line-height:.82;letter-spacing:-.075em;margin:24px 0 35px;font-weight:700}
+.hero p{font-size:20px;line-height:1.6;max-width:650px}
+.hand{font-style:italic;color:var(--red)}
+.card{border:1px solid var(--ink);padding:25px;background:#eee9da;box-shadow:8px 8px 0 var(--ink)}
+.card h3{margin-top:0;font-size:24px}.card p{font-size:15px;line-height:1.7}
+.choice{display:block;text-decoration:none;border-top:1px solid var(--ink);padding:15px 0;font-family:'DM Mono';font-size:13px;transition:.2s}
+.choice:hover{padding-left:12px;color:var(--red)}
+section{border-top:1px solid var(--ink);padding:90px 0}
+.sectionhead{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:50px}
+.sectionhead h2{font-size:clamp(42px,7vw,88px);line-height:.9;margin:0;letter-spacing:-.06em}
+.note{max-width:350px;font:13px/1.7 'DM Mono'}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{border:1px solid var(--ink);padding:22px;min-height:350px;position:relative;transition:.25s;background:rgba(255,255,255,.12)}
+.case:hover{transform:translate(-5px,-5px);box-shadow:7px 7px 0 var(--red)}
+.case .num{font:12px 'DM Mono';color:var(--red)}
+.case h3{font-size:30px;margin:45px 0 18px}.case p{font-size:14px;line-height:1.7}.tag{font:10px 'DM Mono';border:1px solid var(--ink);padding:5px 7px;display:inline-block}
+.path{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink)}
+.path a{padding:28px;text-decoration:none;min-height:150px;border-right:1px solid var(--ink);transition:.2s}.path a:last-child{border:0}
+.path a:hover{background:var(--ink);color:var(--paper)}
+.path b{font-size:20px}.path span{display:block;font:11px/1.6 'DM Mono';margin-top:20px}
+.manifesto{font-size:clamp(30px,4.6vw,62px);line-height:1.15;max-width:1000px;letter-spacing:-.04em}
+.manifesto i{color:var(--blue)}
+.writing{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.writing article{border-bottom:1px solid var(--ink);padding:18px 0}.writing a{text-decoration:none}.writing h3{font-size:24px;margin:8px 0}.writing small{font:10px 'DM Mono'}
+footer{padding:80px 0 120px;border-top:1px solid var(--ink);text-align:center}footer h2{font-size:clamp(50px,9vw,120px);letter-spacing:-.08em;margin:0 0 30px}
+button{font:13px 'DM Mono';background:none;border:1px solid var(--ink);padding:12px 16px;cursor:pointer}button:hover{background:var(--ink);color:var(--paper)}
+#secret{display:none;position:fixed;inset:0;background:var(--ink);color:var(--paper);z-index:20;place-items:center;text-align:center;padding:30px}
+#secret.show{display:grid}#secret h2{font-size:clamp(45px,9vw,120px);margin:0}.close{position:absolute;right:25px;top:20px;color:var(--paper);border-color:var(--paper)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0}.case-grid,.writing{grid-template-columns:1fr}.path{grid-template-columns:1fr}.path a{border-right:0;border-bottom:1px solid var(--ink)}.sectionhead{display:block}.sectionhead .note{margin-top:25px}h1{font-size:22vw}}
+</style>
 </head>
-
 <body>
-
-<div class="grain"></div>
-
-<header class="header">
-
-    <a href="#home" class="logo">
-        RITUL'S
-        <span>DIGITAL MUSEUM</span>
-    </a>
-
-    <nav class="desktop-nav">
-        <a href="#work">work</a>
-        <a href="#mind">writing</a>
-        <a href="#museum">museum</a>
-        <a href="#about">about</a>
-        <a href="#contact">contact</a>
-    </nav>
-
-    <div class="header-actions">
-
-        <button class="search-button" id="searchOpen">
-            SEARCH
-        </button>
-
-        <button class="theme-button" id="themeToggle">
-            ◐
-        </button>
-
-        <button class="menu-button" id="menuButton">
-            MENU
-        </button>
-
-    </div>
-
+<div class="wrap">
+<header>
+<a href="#" class="mono">R.S / PERSONAL FILE</a>
+<div class="stamp mono">OPEN THIS CAREFULLY</div>
 </header>
 
-
-<!-- MOBILE MENU -->
-
-<div class="mobile-menu" id="mobileMenu">
-
-    <button class="mobile-close" id="mobileClose">CLOSE ×</button>
-
-    <a href="#work">WORK</a>
-    <a href="#mind">WRITING</a>
-    <a href="#museum">MUSEUM</a>
-    <a href="#about">ABOUT</a>
-    <a href="#contact">CONTACT</a>
-
-</div>
-
-
-<!-- SEARCH -->
-
-<div class="search-overlay" id="searchOverlay">
-
-    <button class="search-close" id="searchClose">
-        CLOSE ×
-    </button>
-
-    <div class="search-inner">
-
-        <p class="eyebrow">THE MUSEUM SEARCH</p>
-
-        <h2>
-            What are you
-            <i>looking for?</i>
-        </h2>
-
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="Try “ideas”, “writing”, “work”..."
-        >
-
-        <div id="searchResults"></div>
-
-    </div>
-
-</div>
-
-
 <main>
-
-
-<!-- =========================================
-     HERO
-========================================= -->
-
-<section class="hero" id="home">
-
-    <div class="hero-number">
-        MUSEUM NO. 001
-        <span>OPEN 24 / 7</span>
-    </div>
-
-
-    <div class="hero-copy">
-
-        <p class="eyebrow">
-            WELCOME, CURIOUS PERSON
-        </p>
-
-        <h1>
-            A little
-            <em>museum</em>
-            of me.
-        </h1>
-
-        <p class="hero-description">
-            A living collection of thoughts, work, art,
-            strange observations, unfinished ideas,
-            questions, curiosities and things I find
-            worth keeping.
-        </p>
-
-        <a href="#museum" class="museum-button">
-            ENTER THE MUSEUM
-            <span>↘</span>
-        </a>
-
-    </div>
-
-
-    <!-- HERO INSTALLATION -->
-
-    <div class="hero-installation">
-
-        <div class="art-frame">
-
-            <div class="frame-top">
-                EXHIBIT A
-                <span>MIXED MEDIA · ONGOING</span>
-            </div>
-
-            <div class="abstract-shape shape-one"></div>
-            <div class="abstract-shape shape-two"></div>
-            <div class="abstract-shape shape-three"></div>
-
-            <div class="frame-writing">
-                still
-                <br>
-                becoming
-            </div>
-
-            <div class="frame-bottom">
-                SELF, IN PROGRESS
-            </div>
-
-        </div>
-
-
-        <div class="object-label">
-
-            <span>FOUND OBJECT</span>
-
-            <strong>
-                VERSION 01
-            </strong>
-
-            <small>
-                collected somewhere between
-                curiosity and chaos
-            </small>
-
-        </div>
-
-    </div>
-
-
-    <div class="hero-footer">
-
-        <span>
-            PLEASE TOUCH THE INTERNET
-        </span>
-
-        <span>
-            SOME THINGS HERE ARE MEANT TO BE EXPLORED.
-        </span>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================
-     MARQUEE
-========================================= -->
-
-<div class="marquee">
-
-    <div class="marquee-track">
-
-        THOUGHTS · WORK · ART · QUESTIONS · MEMORIES ·
-        CURIOSITIES · THINGS I LEARNED · THINGS I MADE ·
-        THINGS I DON'T KNOW YET ·
-
-        THOUGHTS · WORK · ART · QUESTIONS · MEMORIES ·
-        CURIOSITIES · THINGS I LEARNED · THINGS I MADE ·
-        THINGS I DON'T KNOW YET ·
-
-    </div>
-
+<section class="hero" style="border:0">
+<div>
+<div class="kicker">A small internet document about a person</div>
+<h1>Ritul<br>Sharma.</h1>
+<p>I work with ads, numbers, ideas and the occasional completely unnecessary rabbit hole. This is a portfolio, except I would rather let you <span class="hand">wander through it</span> than make you scroll through a résumé.</p>
+<div style="margin-top:35px"><a class="choice" href="#choose">→ begin somewhere</a><a class="choice" href="#work">→ I am here for the work</a><a class="choice" href="#writing">→ I am curious about the person</a></div>
 </div>
-
-
-<!-- =========================================
-     MUSEUM MAP
-========================================= -->
-
-<section class="section museum-section" id="museum">
-
-    <div class="section-heading">
-
-        <div>
-            <span class="section-number">01 / PERMANENT COLLECTION</span>
-            <h2>
-                Choose a
-                <i>room.</i>
-            </h2>
-        </div>
-
-        <p>
-            There are no velvet ropes here.
-            Click around.
-        </p>
-
-    </div>
-
-
-    <div class="museum-grid">
-
-
-        <a href="#mind" class="room-card room-large">
-
-            <span class="room-number">ROOM 01</span>
-
-            <div class="room-content">
-
-                <small>THE JOURNAL</small>
-
-                <h3>
-                    What's in
-                    <i>my mind?</i>
-                </h3>
-
-                <p>
-                    Essays, stories, observations
-                    and things I've been thinking about.
-                </p>
-
-            </div>
-
-            <span class="room-arrow">↗</span>
-
-        </a>
-
-
-        <a href="#work" class="room-card room-work">
-
-            <span class="room-number">ROOM 02</span>
-
-            <div class="room-content">
-
-                <small>WORK ARCHIVE</small>
-
-                <h3>
-                    Things
-                    <i>I've made.</i>
-                </h3>
-
-            </div>
-
-            <span class="room-arrow">↗</span>
-
-        </a>
-
-
-        <a href="#ideas" class="room-card room-ideas">
-
-            <span class="room-number">ROOM 03</span>
-
-            <div class="room-content">
-
-                <small>UNFINISHED DEPARTMENT</small>
-
-                <h3>
-                    Ideas in
-                    <i>my mind.</i>
-                </h3>
-
-            </div>
-
-            <span class="room-arrow">↗</span>
-
-        </a>
-
-
-        <a href="#thoughts" class="room-card room-thoughts">
-
-            <span class="room-number">ROOM 04</span>
-
-            <div class="room-content">
-
-                <small>MICRO OBSERVATIONS</small>
-
-                <h3>
-                    Thought
-                    <i>Museum.</i>
-                </h3>
-
-            </div>
-
-            <span class="room-arrow">↗</span>
-
-        </a>
-
-
-        <a href="#random" class="room-card room-random">
-
-            <span class="room-number">ROOM 05</span>
-
-            <div class="room-content">
-
-                <small>CURIOSITY CABINET</small>
-
-                <h3>
-                    Random
-                    <i>information.</i>
-                </h3>
-
-            </div>
-
-            <span class="room-arrow">↗</span>
-
-        </a>
-
-
-        <a href="#about" class="room-card room-me">
-
-            <span class="room-number">ROOM 06</span>
-
-            <div class="room-content">
-
-                <small>PERSONAL ARCHIVE</small>
-
-                <h3>
-                    The Digital
-                    <i>Museum of Me.</i>
-                </h3>
-
-            </div>
-
-            <span class="room-arrow">↗</span>
-
-        </a>
-
-    </div>
-
+<div class="card">
+<div class="mono">FIELD NOTE / 001</div>
+<h3>Current hypothesis</h3>
+<p>Good marketing is partly analysis, partly taste, and partly noticing the weird thing everyone else ignored.</p>
+<p class="mono">Status: testing.</p>
+</div>
 </section>
 
-
-<!-- =========================================
-     WORK
-========================================= -->
-
-<section class="section work-section" id="work">
-
-    <div class="section-heading">
-
-        <div>
-
-            <span class="section-number">
-                02 / WORK ARCHIVE
-            </span>
-
-            <h2>
-                Things I've
-                <i>made.</i>
-            </h2>
-
-        </div>
-
-        <p>
-            The serious stuff lives here.
-            It just doesn't have to look serious.
-        </p>
-
-    </div>
-
-
-    <div class="work-filter">
-
-        <button class="filter active" data-filter="all">
-            ALL
-        </button>
-
-        <button class="filter" data-filter="writing">
-            WRITING
-        </button>
-
-        <button class="filter" data-filter="digital">
-            DIGITAL
-        </button>
-
-        <button class="filter" data-filter="strategy">
-            STRATEGY
-        </button>
-
-    </div>
-
-
-    <div class="work-list">
-
-
-        <article class="work-item" data-category="writing">
-
-            <div class="work-index">001</div>
-
-            <div class="work-info">
-
-                <span>CONTENT · WRITING</span>
-
-                <h3>
-                    Building useful things
-                    with words.
-                </h3>
-
-                <p>
-                    A collection of editorial,
-                    SEO and B2B/B2C content work.
-                </p>
-
-            </div>
-
-            <div class="work-year">
-                2024—26
-            </div>
-
-            <a href="#" class="work-open">
-                VIEW ↗
-            </a>
-
-        </article>
-
-
-        <article class="work-item" data-category="digital">
-
-            <div class="work-index">002</div>
-
-            <div class="work-info">
-
-                <span>DIGITAL · PERSONAL</span>
-
-                <h3>
-                    A website that feels
-                    like a place.
-                </h3>
-
-                <p>
-                    The ongoing experiment that
-                    eventually became this museum.
-                </p>
-
-            </div>
-
-            <div class="work-year">
-                2026
-            </div>
-
-            <a href="#" class="work-open">
-                VIEW ↗
-            </a>
-
-        </article>
-
-
-        <article class="work-item" data-category="strategy">
-
-            <div class="work-index">003</div>
-
-            <div class="work-info">
-
-                <span>MARKETING · STRATEGY</span>
-
-                <h3>
-                    Making complicated
-                    things understandable.
-                </h3>
-
-                <p>
-                    Campaigns, research, outreach and
-                    digital marketing experiments.
-                </p>
-
-            </div>
-
-            <div class="work-year">
-                2024—26
-            </div>
-
-            <a href="#" class="work-open">
-                VIEW ↗
-            </a>
-
-        </article>
-
-
-        <article class="work-item" data-category="writing">
-
-            <div class="work-index">004</div>
-
-            <div class="work-info">
-
-                <span>EDITORIAL · LONGFORM</span>
-
-                <h3>
-                    Technology,
-                    people and the spaces between.
-                </h3>
-
-                <p>
-                    Selected long-form writing and
-                    research-driven pieces.
-                </p>
-
-            </div>
-
-            <div class="work-year">
-                2025—26
-            </div>
-
-            <a href="#" class="work-open">
-                VIEW ↗
-            </a>
-
-        </article>
-
-    </div>
-
+<section id="choose">
+<div class="sectionhead"><h2>Choose<br>a door.</h2><div class="note">There is no correct order. That would defeat the point. Click whichever sentence sounds most like you.</div></div>
+<div class="path">
+<a href="#work"><b>I want proof.</b><span>Take me to the campaigns, problems and decisions.</span></a>
+<a href="#brain"><b>I want the strange stuff.</b><span>Show me how this person thinks when nobody is asking for a report.</span></a>
+<a href="#writing"><b>I like words.</b><span>Open the R.Sh. notebook.</span></a>
+<a href="#contact"><b>I have a problem.</b><span>Maybe this person should work on it.</span></a>
+</div>
 </section>
 
-
-<!-- =========================================
-     FEATURED ARTICLE
-========================================= -->
-
-<section class="featured-section" id="mind">
-
-    <div class="featured-inner">
-
-        <div class="featured-meta">
-
-            <span>
-                03 / CURRENTLY ON DISPLAY
-            </span>
-
-            <span>
-                ESSAY · 7 MIN READ
-            </span>
-
-        </div>
-
-
-        <div class="featured-layout">
-
-            <div class="featured-text">
-
-                <p class="piece-label">
-                    FEATURED PIECE
-                </p>
-
-                <h2>
-                    The strange comfort
-                    of <i>starting over.</i>
-                </h2>
-
-                <p>
-                    Maybe beginnings feel difficult because
-                    we imagine they should look impressive.
-
-                    Maybe most beginnings are supposed to
-                    look like this instead — small, uncertain,
-                    ordinary.
-                </p>
-
-                <a href="article.html" class="read-link">
-                    READ THE PIECE →
-                </a>
-
-            </div>
-
-
-            <div class="featured-object">
-
-                <div class="paper">
-
-                    <span>
-                        NOTE / 017
-                    </span>
-
-                    <strong>
-                        START
-                        <br>
-                        AGAIN
-                    </strong>
-
-                    <small>
-                        written somewhere
-                        between doubt
-                        and hope
-                    </small>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
+<section id="work">
+<div class="sectionhead"><h2>Actual<br>work.</h2><div class="note">Hands-on PPC experience across multiple industries. Primarily Search, with exposure to Display and Performance Max.</div></div>
+<div class="case-grid">
+<article class="case"><span class="num">CASE 01</span><h3>Legal</h3><span class="tag">GOOGLE ADS / SEARCH</span><p>Irrelevant audiences and competitor impersonation concerns were creating noise. I tightened keyword structure, watched search terms closely and built negative-keyword coverage around the actual waste.</p></article>
+<article class="case"><span class="num">CASE 02</span><h3>Theory Test</h3><span class="tag">LEAD GEN / DIAGNOSIS</span><p>A campaign was not producing the expected lead volume. The lesson was bigger than another bid adjustment: performance decisions need enough audience, conversion and data signals to become meaningful.</p></article>
+<article class="case"><span class="num">CASE 03</span><h3>Apprenticeships</h3><span class="tag">SEARCH / SEGMENTATION</span><p>Two different audiences were hiding inside one offer. I separated employer and student intent into distinct ad groups and wrote messaging that could actually be tested against each intent.</p></article>
+</div>
 </section>
 
-
-<!-- =========================================
-     IDEAS
-========================================= -->
-
-<section class="section ideas-section" id="ideas">
-
-    <div class="ideas-intro">
-
-        <span class="section-number">
-            04 / UNFINISHED DEPARTMENT
-        </span>
-
-        <h2>
-            Some ideas
-            are better
-            <i>left unfinished.</i>
-        </h2>
-
-        <p>
-            Not everything needs to become a project.
-            Some things can simply exist as questions.
-        </p>
-
-    </div>
-
-
-    <div class="ideas-list">
-
-        <button class="idea-row">
-
-            <span>IDEA 014</span>
-
-            <strong>
-                What if a website could feel like a room?
-            </strong>
-
-            <i>→</i>
-
-        </button>
-
-
-        <button class="idea-row">
-
-            <span>IDEA 021</span>
-
-            <strong>
-                A list of things I want to understand before I'm 30.
-            </strong>
-
-            <i>→</i>
-
-        </button>
-
-
-        <button class="idea-row">
-
-            <span>IDEA 033</span>
-
-            <strong>
-                Making an archive of ordinary days.
-            </strong>
-
-            <i>→</i>
-
-        </button>
-
-
-        <button class="idea-row">
-
-            <span>IDEA 041</span>
-
-            <strong>
-                Why do we keep things that have no practical use?
-            </strong>
-
-            <i>→</i>
-
-        </button>
-
-
-        <button class="idea-row">
-
-            <span>IDEA 052</span>
-
-            <strong>
-                Designing a digital place for unfinished thoughts.
-            </strong>
-
-            <i>→</i>
-
-        </button>
-
-    </div>
-
+<section id="brain">
+<div class="sectionhead"><h2>Inside<br>the brain.</h2><div class="note">A few recurring thoughts. Click them. They are probably connected somehow.</div></div>
+<p class="manifesto">
+<a href="#" onclick="say('I like learning things badly first. It makes the second attempt much better.');return false">curiosity</a> /
+<a href="#" onclick="say('There is always another experiment. Usually the useful one is hiding behind the obvious one.');return false">experiments</a> /
+<a href="#" onclick="say('Money buys options. Options buy time. I like time.');return false">money</a> /
+<a href="#" onclick="say('I am trying to get exceptionally good at things, one uncomfortable skill at a time.');return false">getting good</a> /
+<a href="#" onclick="say('A good rabbit hole is still research if you come back with something useful.');return false">rabbit holes</a> /
+<a href="#" onclick="say('I would rather make something memorable than make something that looks exactly like everyone else.');return false">making things</a>.
+</p>
 </section>
 
-
-<!-- =========================================
-     THOUGHT MUSEUM
-========================================= -->
-
-<section class="section thought-section" id="thoughts">
-
-    <div class="section-heading">
-
-        <div>
-
-            <span class="section-number">
-                05 / THOUGHT MUSEUM
-            </span>
-
-            <h2>
-                Tiny thoughts
-                <i>worth keeping.</i>
-            </h2>
-
-        </div>
-
-        <button class="shuffle-button" id="shuffleThought">
-            SHUFFLE A THOUGHT ↻
-        </button>
-
-    </div>
-
-
-    <div class="thought-grid">
-
-
-        <article class="thought-card">
-
-            <span>08.29.26</span>
-
-            <p>
-                Sometimes procrastination is just
-                perfectionism wearing comfortable clothes.
-            </p>
-
-        </article>
-
-
-        <article class="thought-card">
-
-            <span>08.21.26</span>
-
-            <p>
-                There are people you only know through
-                the version of yourself that existed around them.
-            </p>
-
-        </article>
-
-
-        <article class="thought-card">
-
-            <span>08.12.26</span>
-
-            <p>
-                I like unfinished books because they remind
-                me that nobody knows how a story ends while
-                they're living it.
-            </p>
-
-        </article>
-
-
-        <article class="thought-card hidden-thought">
-
-            <span>07.30.26</span>
-
-            <p>
-                Maybe collecting things is just another
-                way of paying attention.
-            </p>
-
-        </article>
-
-
-        <article class="thought-card hidden-thought">
-
-            <span>07.17.26</span>
-
-            <p>
-                Some places become important because of
-                who we were when we stood inside them.
-            </p>
-
-        </article>
-
-    </div>
-
+<section id="writing">
+<div class="sectionhead"><h2>R.Sh.<br>notebook.</h2><div class="note">Personal observations, unresolved thoughts and little essays about ordinary things. The name stays small on purpose.</div></div>
+<div class="writing">
+<article><small>FIELD NOTE / 01</small><h3><a href="#">Things I notice when I stop trying to be productive</a></h3></article>
+<article><small>FIELD NOTE / 02</small><h3><a href="#">Why everyone suddenly wants a personal brand</a></h3></article>
+<article><small>FIELD NOTE / 03</small><h3><a href="#">A small theory about money and freedom</a></h3></article>
+<article><small>FIELD NOTE / 04</small><h3><a href="#">The marketing lesson hidden inside ordinary behaviour</a></h3></article>
+</div>
+<p class="mono" style="margin-top:35px">Writing home: <a href="https://medium.com/" target="_blank">Medium / R.Sh.</a> — replace this link with your actual publication/profile.</p>
 </section>
 
-
-<!-- =========================================
-     DIGITAL MUSEUM OF ME
-========================================= -->
-
-<section class="me-section" id="about">
-
-    <div class="me-inner">
-
-        <div class="me-label">
-
-            <span>
-                06 / PERSONAL ARCHIVE
-            </span>
-
-            <div class="archive-stamp">
-                ARCHIVE
-                <br>
-                OF ONE
-                <br>
-                PERSON
-            </div>
-
-        </div>
-
-
-        <div class="me-content">
-
-            <p class="eyebrow">
-                THE PERSON BEHIND THE MUSEUM
-            </p>
-
-            <h2>
-                Hi.
-                <br>
-                I'm <i>Ritul.</i>
-            </h2>
-
-            <p>
-                I'm interested in a slightly unreasonable
-                number of things.
-            </p>
-
-            <p>
-                Writing. Digital spaces. Ideas. Stories.
-                Design. Business. Little details people
-                overlook. And the strange process of
-                becoming a person.
-            </p>
-
-            <p>
-                This website is where those interests get
-                to coexist. The professional work belongs
-                here. So do the weird thoughts, experiments,
-                sketches, rabbit holes and things that don't
-                fit neatly anywhere else.
-            </p>
-
-            <a href="#contact" class="outline-button">
-                SAY HELLO ↗
-            </a>
-
-        </div>
-
-    </div>
-
+<section id="contact">
+<div class="sectionhead"><h2>So.<br>Why here?</h2><div class="note">Because sometimes a portfolio is just a polite way of saying: I want to make interesting things with interesting people.</div></div>
+<div class="card" style="max-width:760px;margin:auto">
+<p class="mono">OPEN THREAD</p>
+<h3 style="font-size:34px">If you have a PPC, performance marketing or digital growth problem, let's talk.</h3>
+<p>I am especially interested in roles where I can keep getting deeper into paid acquisition, measurement, experimentation and the thinking behind performance.</p>
+<a class="choice" href="mailto:YOUR_EMAIL@example.com">→ send an email</a>
+<a class="choice" href="https://www.linkedin.com/" target="_blank">→ LinkedIn</a>
+</div>
 </section>
-
-
-<!-- =========================================
-     ARTWORK
-========================================= -->
-
-<section class="section artwork-section" id="art">
-
-    <div class="section-heading">
-
-        <div>
-
-            <span class="section-number">
-                07 / VISUAL ARCHIVE
-            </span>
-
-            <h2>
-                Things I
-                <i>notice.</i>
-            </h2>
-
-        </div>
-
-        <p>
-            Placeholder pieces for now.
-            Your actual artwork goes here.
-        </p>
-
-    </div>
-
-
-    <div class="artwork-grid">
-
-        <div class="art-card art-one">
-
-            <span>OBJECT 001</span>
-
-            <strong>
-                THE
-                <br>
-                QUIET
-                <br>
-                HOUR
-            </strong>
-
-        </div>
-
-
-        <div class="art-card art-two">
-
-            <span>OBJECT 002</span>
-
-            <strong>
-                FRAGMENTS
-                <br>
-                OF A
-                <br>
-                THOUGHT
-            </strong>
-
-        </div>
-
-
-        <div class="art-card art-three">
-
-            <span>OBJECT 003</span>
-
-            <strong>
-                NOTES
-                <br>
-                FROM
-                <br>
-                NOWHERE
-            </strong>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================
-     CURIOSITY CABINET
-========================================= -->
-
-<section class="section random-section" id="random">
-
-    <div class="random-label">
-
-        <span class="section-number">
-            08 / CURIOSITY CABINET
-        </span>
-
-        <p>
-            Completely unnecessary information.
-            Therefore, obviously important.
-        </p>
-
-    </div>
-
-
-    <div class="random-display">
-
-        <span>
-            DID YOU KNOW?
-        </span>
-
-        <h2 id="randomFact">
-            Honey never really spoils.
-        </h2>
-
-        <p id="randomExplanation">
-            Archaeologists have found edible honey
-            in ancient Egyptian tombs.
-        </p>
-
-        <button id="randomButton">
-            SHOW ME ANOTHER THING ↻
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================
-     NEWSLETTER
-========================================= -->
-
-<section class="newsletter">
-
-    <div>
-
-        <span class="section-number">
-            09 / THE MAIL ROOM
-        </span>
-
-        <h2>
-            Occasionally,
-            something from
-            <i>the museum.</i>
-        </h2>
-
-        <p>
-            A future home for occasional notes,
-            new writing and interesting things.
-        </p>
-
-    </div>
-
-
-    <form id="newsletterForm">
-
-        <input
-            type="email"
-            placeholder="your email address"
-            required
-        >
-
-        <button type="submit">
-            JOIN THE LIST →
-        </button>
-
-        <small id="newsletterMessage">
-            Newsletter-ready for now.
-            Connect your email service later.
-        </small>
-
-    </form>
-
-</section>
-
-
-<!-- =========================================
-     CONTACT
-========================================= -->
-
-<section class="contact-section" id="contact">
-
-    <span class="section-number">
-        10 / EXIT THROUGH THE GIFT SHOP
-    </span>
-
-    <h2>
-        Take a piece
-        <i>with you.</i>
-    </h2>
-
-    <p>
-        Come back whenever.
-        The museum is always collecting.
-    </p>
-
-    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ritulsharma282@gmail.com" target="_blank">
-    ritulsharma282@gmail.com ↗
-</a>
-
-
-    <footer>
-
-        <span>
-            RITUL'S DIGITAL MUSEUM
-        </span>
-
-        <span>
-            EST. 2026 · OPEN 24 / 7
-        </span>
-
-        <span>
-            MADE ON THE INTERNET
-        </span>
-
-    </footer>
-
-</section>
-
-
 </main>
 
+<footer>
+<h2>END?</h2>
+<p class="mono">probably not.</p>
+<button onclick="openSecret()">press the suspicious button</button>
+</footer>
+</div>
 
-<script src="script.js"></script>
+<div id="secret">
+<button class="close" onclick="closeSecret()">close</button>
+<div><div class="mono">YOU FOUND A THING</div><h2>KEEP<br>GOING.</h2><p class="mono">There is no final version of a curious person.</p></div>
+</div>
 
+<script>
+function say(t){alert(t)}
+function openSecret(){document.getElementById('secret').classList.add('show')}
+function closeSecret(){document.getElementById('secret').classList.remove('show')}
+let clicks=0;
+document.querySelector('h1').addEventListener('click',()=>{clicks++; if(clicks===5){openSecret();clicks=0}})
+</script>
 </body>
 </html>
